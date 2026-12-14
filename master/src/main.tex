@@ -4,23 +4,21 @@
 % RESUME START
 \begin{document}
 
-% Heading - Added NIT Patna '21 to title
-\documentTitle{Sumit Kumar}{Data Engineer \textbar\ NIT Patna '21}{
+% Heading
+\documentTitle{Sumit Kumar}{Senior Data \& AI Systems Engineer \textbar\ NIT Patna '21}{
     \href{tel:+917549980508}{\underline{\raisebox{-0.05\height} \faPhone\ +91-7549980508}} \hspace{10pt}
     \href{mailto:sumit749284@gmail.com}{\underline{\raisebox{-0.15\height} \faEnvelope\ sumit749284@gmail.com}} \hspace{10pt}
     \href{https://linkedin.com/in/smaxiso}{\underline{\raisebox{-0.15\height} \faLinkedin\ linkedin.com/in/smaxiso}}
 }
 
-% Skills - Clean structure
+% Skills
 \section{Skills}
 \begin{itemize}[leftmargin=0.15in, label={}, itemsep=-2pt]
 {
-    \item{\textbf{Languages:} Python, Java, Scala}
-    \item{\textbf{Data:} Spark, PySpark, SQL, Kafka, Kafka Connect, Debezium CDC, Airflow}
-    \item{\textbf{Cloud:} AWS (ECS, MSK, DynamoDB, DocumentDB, S3, Bedrock), GCP (BigQuery, Dataproc, Dataflow)}
-    \item{\textbf{GenAI:} OpenAI GPT, AWS Bedrock, LangChain, Prompt Engineering}
-    \item{\textbf{Frameworks:} Spring Boot, FastAPI, React}
-    \item{\textbf{Tools:} Git, Docker, Jenkins, Maven}
+    \item{\textbf{Languages:} Python (3.10--3.12), SQL (Redshift, PostgreSQL), Java, Scala, TypeScript/JavaScript, Bash}
+    \item{\textbf{Data \& Cloud:} AWS (Step Functions, Glue, Lambda, Redshift, DynamoDB, S3, SQS, SES, CodeBuild), GCP (BigQuery, Cloud Functions, GCS), PyArrow, Spark, Kafka, Debezium CDC, Airflow}
+    \item{\textbf{AI / GenAI \& OR:} Amazon Bedrock (Claude, Nova), Vertex AI / Gemini, FastMCP (MCP), CLIP Embeddings, PuLP/CBC \& SciPy HiGHS (MILP), OpenAI GPT}
+    \item{\textbf{Backend \& DevOps:} FastAPI, Spring Boot, React, PostgreSQL, SQLite, Linux (Ubuntu), Nginx, systemd, Docker, GitHub Actions, pytest}
 }
 \end{itemize}
 
@@ -31,17 +29,20 @@
 
 % Company 1: Cocoblu
 \headingBf{Cocoblu}{Feb 2026 -- Present}
-\headingIt{Senior Manager – DSIT (Data Science \& IT)}{Bangalore, India}
+\headingIt{Senior Manager – DSIT (Lead Architect; mentoring 5 junior engineers)}{Bangalore, India}
 \begin{resume_list}
-    \item[] \underline{\textbf{Data Pipelines \& Platform Architecture}}
-    \item Architected a \textbf{React/FastAPI} Master Data Management platform, consolidating \textbf{65+ pipelines} from ad-hoc Excel/Glue workflows into a centrally governed system with \textbf{RBAC}-scoped self-service access for business teams.
-    \item Re-architected \textbf{99 parallel data pipelines} into a unified, config-driven \textbf{ETL framework} -- cutting infrastructure cost by \textbf{90+\%} and eliminating the need for custom engineering on new integrations.
+    \item[] \underline{\textbf{Data Platforms, Warehousing \& Infrastructure}}
+    \item \textbf{Architected} config-driven AWS inbound (shared Lambda + Step Function across 17 feeds, PyArrow Parquet streaming, atomic Redshift \texttt{DELETE/COPY}, 19.4M \& 52.4M-row backfills) and Redshift-to-GCS delivery (3M+ ASINs); migrated DRR reporting from 10-DPU Glue Spark to Lambda (\textbf{$\sim$120s $\to$ $\sim$25s}, \textbf{\$24/mo $\to$ \$0}) and resolved \textbf{51 production incidents} across 99 Step Functions (restoring $\sim$INR 3.09M \texttt{net\_shipped\_gms}).
+    \item \textbf{Engineered} a schema-driven Redshift MDM portal (\textbf{100 JSON-configured modules}, $\sim$5s S3 \texttt{COPY} reloads, DynamoDB \texttt{distributed\_lock} staged diff-preview uploads via session \texttt{TEMP} tables, service-account API keys) and built daily Redshift Data API monitoring across \textbf{9.8M+ ASINs}.
+    \item \textbf{Co-architected} \textbf{Propel}, a multi-tenant FastAPI/React demand-forecasting and MILP buying platform (\textbf{16 DynamoDB tables}, Redshift, S3 ETag caching) replacing \textbf{$\sim$10 person-days/month} of manual planning; co-developed blended \textbf{Holt-Linear ETS / statsmodels} (\texttt{ARMA}, \texttt{Croston}, \texttt{ARIMAX}) pipelines, sped up Redshift extraction \textbf{$\sim$10x} (30+ min $\to$ $\sim$3 min), and built \texttt{PuLP/CBC} MILP \texttt{MOQ\%} scenario grids and a 6-step PO workflow.
+    \item \textbf{Led} a Windows-to-Linux EC2 fleet migration across \textbf{13 instances}, cutting measured monthly EC2+EBS spend by \textbf{$\sim$50--57\%} (\$968--\$990/mo $\to$ \$420--\$488/mo).
 
     \vspace{3pt}
-    \item[] \underline{\textbf{Agentic AI Systems}}
-    \item Architected an AI-powered product classification pipeline across \textbf{50,000+ ASINs} using \textbf{Gemini 2.5 Flash} and \textbf{AWS Bedrock} with automatic model fallback, global image deduplication, and fuzzy-matching -- achieving \textbf{96.6\%} classification accuracy at production scale.
-    \item Architected a \textbf{Self-Healing AI Agent} that connects into any underlying automation service, intercepts crashes, generates \textbf{LLM-driven} code fixes, validates via \textbf{AWS CodeBuild}, and submits Pull Requests for human review.
-    \item Engineered an \textbf{agentic pricing pipeline} utilizing a custom \textbf{SP-API SDK} (SigV4 signing, token caching, circuit breakers) that scores product similarity and branches decisioning for automated competitor-based price actioning. Extended the same architectural approach into \textbf{Operations Research} -- a hybrid ML/OR system (\textbf{ADMM}, \textbf{EOQ}) for supply chain inventory optimization.
+    \item[] \underline{\textbf{AI Systems, Backend SDKs \& Agentic Automation}}
+    \item \textbf{Architected} \textbf{CocoBuddy}, an internal LibreChat + Amazon Bedrock assistant fronted by a custom \textbf{FastMCP} gateway (10 read-only tools) over 6 nightly SQLite analytical stores (up to \textbf{11.9M rows}), achieving \textbf{0 cross-brand leaks} across 373 concurrent red-team calls and cutting query latency from \textbf{7.1s $\to$ 0.9--1.2s}.
+    \item \textbf{Designed} an autonomous self-healing PR agent (SQS, Lambda, Bedrock Claude Sonnet 4.5, CodeBuild) with \textbf{5 AST/lint/test/DOM validation gates}, unprivileged Linux namespace/\texttt{iptables} isolation, and S3 feedback memory.
+    \item \textbf{Built} a FastAPI + PostgreSQL AI video-generation platform (Vertex AI, Gemini, Bedrock, Polly) with a cost-guard ledger and \texttt{SECURITY DEFINER} access lock, and a hybrid Bedrock/Gemini + \texttt{Marqo-FashionSigLIP} CLIP fashion classifier with $\sim$83\% image deduplication cutting per-image inference cost \textbf{$\sim$60--80\%}.
+    \item \textbf{Authored} internal Python SDKs for Amazon SP-API (19 APIs, automated LWA rotation) and Ads API (69 endpoints), a rate-limited solicitations daemon, and org-wide CI/CD governance (\textbf{5 GitHub Actions workflows} enforcing \textbf{90\%+ coverage gates}, \textbf{28 ADRs}).
 \end{resume_list}
 
 % Company 2: Gen Digital
@@ -49,13 +50,13 @@
 \headingIt{Data Engineer}{Chennai, India}
 \begin{resume_list}
     \item Engineered custom \textbf{Java-based Kafka Connect SMT library} for Debezium CDC processing from AWS DocumentDB, achieving \textbf{100\% data integrity} and eliminating critical DebeziumException errors across real-time document pipelines.
-    \item Implemented multi-field validation and smart filtering in \textbf{Spring Boot} transaction normalization services, \textbf{reducing invalid data processing by 40\%} and supporting Gen's Unified Data Model  initiative on \textbf{AWS ECS/MSK}.
+    \item Implemented multi-field validation and smart filtering in \textbf{Spring Boot} transaction normalization services, \textbf{reducing invalid data processing by 40\%} and supporting Gen's Unified Data Model initiative on \textbf{AWS ECS/MSK}.
     \item Designed and deployed \textbf{Python event-driven microservice} on ECS for member data operations, integrating Kafka for event consumption, DynamoDB for persistence, with comprehensive \textbf{GDPR compliance} and GUID sync strategy.
     \item Architected \textbf{Financial Insights Provider} — a Python/FastAPI microservice with \textbf{DynamoDB caching (3x speedup)}, 6 insight generators (Fee Monitoring, Duplicate Detection), and intelligent merge-on-PATCH logic for cross-scan deduplication.
     
     \vspace{3pt}
     \item[] \underline{\textbf{FINN}}
-    \item Led development of a \textbf{full-stack module} within the financial wellness platform \textbf{leveraging} \textbf{OpenAI GPT} for behavioral analysis, proprietary emotion scoring intelligence, and \textbf{Monte Carlo simulations} for retirement planning.
+    \item Led development of a \textbf{full-stack module} within the financial wellness platform leveraging \textbf{OpenAI GPT} for behavioral analysis, proprietary emotion scoring intelligence, and \textbf{Monte Carlo simulations} for retirement planning.
 \end{resume_list}
 
 \vspace{8pt}
@@ -82,7 +83,7 @@
 
 \vspace{8pt}
 
-% Education - At bottom with full details
+% Education
 \section{Education}
 \headingBf{National Institute of Technology Patna}{2017 -- 2021}
 \headingIt{Bachelor of Technology in \textbf{Computer Science \& Engineering}}{CGPA: 8.0/10}
