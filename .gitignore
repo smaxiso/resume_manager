@@ -23,7 +23,7 @@ logs/
 
 
 # MacOS
-.DS_Storebiodata/
+.DS_Store
 
 # Locals
 biodata/

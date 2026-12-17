@@ -1,72 +1,72 @@
 # Resume Management System
 
-This repository contains my resume in various formats, versions, and customizations.
+This repository manages my LaTeX resumes cleanly across multiple templates and company-specific variations, keeping `.tex` source files (`src/`) separate from generated PDFs (`resume/`) so every deliverable PDF is simply named `sumit_kumar.pdf`.
 
 ## Structure
 
-- `master/`: Current working version of my resume
-- `backups/`: Historical backups of my resume organized by date
-- `companies/`: Company-specific versions of my resume
-- `templates/`: Different resume templates/styles
-- `scripts/`: Helper scripts for managing resumes
-- `logs/`: Build logs (auto-generated)
+```text
+resume_manager/
+├── templates/                  # Reusable LaTeX templates
+│   ├── charter_classic/        # 2-page Charter + Cormorant Garamond design
+│   └── iit_single_page/        # 1-page IITian / Jake's Resume design
+├── master/
+│   ├── src/<template>/         # Master .tex / .sty sources
+│   ├── resume/<template>/      # Generated master PDFs (sumit_kumar.pdf)
+│   └── GENERATION_LOG.md       # Timestamped log of all master & company builds
+├── companies/<company>/
+│   ├── src/<template>/         # Company-tailored .tex / .sty sources
+│   └── resume/<template>/      # Generated company PDFs (sumit_kumar.pdf)
+├── backups/                    # Timestamped snapshots of master/src & master/resume
+├── scripts/                    # Build, scaffold, backup & hook scripts
+├── git-hooks/                  # Pre-commit hook for master/src builds
+└── logs/                       # LaTeX build logs (auto-generated)
+```
 
 ## Setup
 
-### Initial Setup (First Time)
-
-After cloning this repository, run the setup script to install git hooks:
+Install the `pre-commit` hook once after cloning:
 
 ```bash
 ./scripts/setup_git_hooks.sh
 ```
 
-This will install a `pre-commit` hook that fully automates the build, backup, and changelog process when you make resume changes.
-
 ## Usage
 
-### Building the Resume
+### Building Resumes
 
-The primary build script handles LaTeX compilation, handles missing dependencies, and organizes output.
-
-**Default Build** (Outputs to `master/src/sumit_kumar.pdf`):
+Using `make` (shortest) or `./scripts/build_resume.sh`:
 ```bash
-./scripts/build_resume.sh
+make build                                        # Build all master templates
+make build-iit                                    # Build master iit_single_page only
+make company NAME=philips_data_ai_engineer_50     # Build all templates for a company
+make new NAME=google_fde                          # Scaffold a new company resume
+make list                                         # List templates, companies & last build
 ```
 
-**Custom Build** (Specify output directory and filename):
+Or via script flags directly:
 ```bash
-./scripts/build_resume.sh -o my_output_dir -n my_resume.pdf
+./scripts/build_resume.sh --template iit_single_page
+./scripts/build_resume.sh --company philips_data_ai_engineer_50 --template all
+./scripts/build_resume.sh --list
 ```
 
-### Creating a company-specific resume
+Each build outputs `sumit_kumar.pdf` into `<scope>/resume/<template>/sumit_kumar.pdf`.
 
+### Creating a Company-Specific Resume
+
+Scaffold a new company workspace (copies from `master/src/<template>/` or `templates/<template>/`):
 ```bash
-./scripts/create_company_resume.sh company_name
+./scripts/create_company_resume.sh <company_name>
+./scripts/create_company_resume.sh <company_name> --template iit_single_page
 ```
 
-## CHANGELOG and Backup Management
+## Automatic Workflow (`pre-commit` hook)
 
-This repository maintains a `CHANGELOG.md` file to track significant changes and a `backups/` directory for historical snapshots.
+1. Edit sources under `master/src/<template>/`.
+2. Stage and commit (`git add . && git commit`).
+3. The hook builds all templates into `master/resume/<template>/sumit_kumar.pdf`, snapshots `master/src` and `master/resume` into `backups/<timestamp>/`, updates `CHANGELOG.md`, and stages the outputs automatically.
 
-### Automatic Workflow (The pre-commit hook)
-
-With the hooks installed (`./scripts/setup_git_hooks.sh`), your workflow is completely automated:
-
-1. **Make changes** to your resume files in `master/src/`
-2. **Stage your changes**: `git add .`
-3. **Commit your changes**: `git commit`
-4. The hook will interrupt and **prompt you** for a brief description of what changed.
-5. The hook will then automatically:
-   - Build the PDF to ensure it compiles
-   - Create a backup in `backups/`
-   - Update `CHANGELOG.md` with your description
-   - Stage the newly created PDF, backup, and changelog
-6. Your commit completes successfully with everything bundled!
-
-### Manual Execution
-
-If you wish to run the backup and changelog manually without committing:
+Manual backup:
 ```bash
 ./scripts/backup_master.sh "Your description here"
 ```

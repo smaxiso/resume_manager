@@ -1,0 +1,116 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Classic IIT / Jake's Resume Section Formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.985\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.08in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape \textbf{Sumit Kumar}} \\ \vspace{2pt}
+    \small
+    \href{tel:+917549980508}{\faPhone\ +91-7549980508} \ \textbar\
+    \href{mailto:sumit749284@gmail.com}{\faEnvelope\ sumit749284@gmail.com} \ \textbar\
+    \href{https://linkedin.com/in/smaxiso}{\faLinkedin\ linkedin.com/in/smaxiso} \ \textbar\
+    \href{https://github.com/smaxiso}{\faGithub\ github.com/smaxiso}
+\end{center}
+\vspace{-12pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.08in, label={}]
+  \small{\item{
+    \textbf{Languages:} Python, SQL (Redshift, PostgreSQL), Java, Scala, TypeScript, Bash \\
+    \textbf{Data \& Cloud:} AWS (Lambda, Step Functions, Redshift, DynamoDB, S3, SQS, Glue), GCP (BigQuery, Dataproc), Kafka, Debezium CDC, Spark, PyArrow, Airflow \\
+    \textbf{AI, ML \& Statistics:} Amazon Bedrock, Vertex AI / Gemini, FastMCP (MCP), CLIP, Time-Series (Holt-Linear, ARMA, Croston, ARIMAX), Monte Carlo, LSH, K-Means, PuLP (MILP) \\
+    \textbf{Backend, Testing \& DevOps:} FastAPI, Spring Boot, React, PostgreSQL, Docker, Linux, GitHub Actions CI/CD, pytest, RBAC \& SAST
+  }}
+\end{itemize}
+\vspace{-10pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Cocoblu}{Feb 2026 -- Present}
+      {Senior Manager -- DSIT (Lead Architect; mentoring 5 junior engineers)}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Architected} config-driven AWS data harmonization pipelines (17 feeds via Lambda/Step Functions, PyArrow Parquet, atomic Redshift \texttt{DELETE/COPY}, 52.4M-row backfills), cut DRR Glue$\to$Lambda (\textbf{120s $\to$ 25s}, \textbf{\$24/mo $\to$ \$0}), and resolved \textbf{51 prod incidents} ($\sim$INR 3.09M restored).}
+        \resumeItem{\textbf{Engineered} a Redshift MDM \& data governance portal (\textbf{100 JSON modules}, 10 cross-table rules, DynamoDB \texttt{distributed\_lock} staged \texttt{TEMP} uploads, $\sim$5s S3 \texttt{COPY}) and daily Redshift monitoring across \textbf{9.8M+ ASINs}.}
+        \resumeItem{\textbf{Co-architected} \textbf{Propel} (FastAPI/React/Redshift/16 DynamoDB tables), replacing \textbf{$\sim$10 person-days/mo} via blended \textbf{Holt-Linear/ARMA/Croston/ARIMAX} forecasting, \textbf{$\sim$10x} faster Redshift extraction, and \texttt{PuLP/CBC} MILP grids; cut EC2 spend \textbf{$\sim$50--57\%} (13 instances).}
+        \resumeItem{\textbf{Architected} \textbf{CocoBuddy} (LibreChat + Bedrock + \textbf{FastMCP} 10-tool gateway over \textbf{11.9M-row} SQLite stores), achieving \textbf{0 cross-brand leaks} across 373 red-team verification calls and cutting query latency \textbf{7.1s $\to$ 0.9--1.2s}.}
+        \resumeItem{\textbf{Designed} an autonomous self-healing PR agent (SQS, Lambda, Bedrock Claude, CodeBuild) with \textbf{5 AST/lint/test/DOM verification gates}, Linux namespace/\texttt{iptables} cybersecurity isolation, and S3 feedback memory.}
+        \resumeItem{\textbf{Built} a FastAPI/PostgreSQL AI video platform (Vertex AI, Bedrock, cost-guard ledger, \texttt{SECURITY DEFINER} lock) and hybrid Bedrock/Gemini + \texttt{SigLIP} CLIP classifier ($\sim$83\% dedup, \textbf{$\sim$60--80\%} lower inference cost).}
+        \resumeItem{\textbf{Mentored} 5 junior engineers via code reviews \& design sessions while enforcing org-wide SDLC governance (\textbf{5 GitHub Actions DevOps workflows}, \textbf{90\%+ verification test gates}, SAST, \textbf{28 ADRs}).}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Gen Digital (formerly NortonLifeLock)}{Dec 2024 -- Jan 2026}
+      {Data Engineer}{Chennai, India}
+      \resumeItemListStart
+        \resumeItem{Engineered custom \textbf{Java Kafka Connect SMT} for Debezium CDC from AWS DocumentDB, achieving \textbf{100\% data integrity} and eliminating DebeziumException failures across real-time document pipelines.}
+        \resumeItem{Implemented multi-field validation \& data harmonization in \textbf{Spring Boot} on \textbf{AWS ECS/MSK}, \textbf{cutting invalid data processing by 40\%}; built Python/ECS microservices with \textbf{GDPR compliance} and \textbf{DynamoDB caching (3x speedup)}.}
+        \resumeItem{Led full-stack \textbf{FINN} module integrating \textbf{OpenAI GPT} behavioral/emotion scoring with \textbf{Monte Carlo statistical simulations} for retirement planning.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {PayPal (via TCS)}{Jul 2021 -- Nov 2024}
+      {Data Engineer}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Data Migration Framework:} Built Python/AWS/BigQuery ETL with auto-generated Airflow DAGs and Matplotlib dashboards, achieving \textbf{20\% faster migration} and \textbf{30\% higher scalability}.}
+        \resumeItem{\textbf{Lynx Entity Linkage:} Optimized Scala/Spark + Google APSS using \textbf{LSH}, \textbf{RPDBSCAN}, and \textbf{K-Means} verification testing, delivering \textbf{35\% better accuracy} and \textbf{40\% faster} ANN search.}
+        \resumeItem{\textbf{On-Demand Merchant Reporting:} Built Python/Oracle DB/GCP Dataproc pipeline via Airflow (DALM), achieving \textbf{15\% higher accuracy} and \textbf{25\% faster} report generation.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-8pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National Institute of Technology Patna}{2017 -- 2021}
+      {Bachelor of Technology in Computer Science \& Engineering}{CGPA: 8.0 / 10}
+  \resumeSubHeadingListEnd
+
+\end{document}

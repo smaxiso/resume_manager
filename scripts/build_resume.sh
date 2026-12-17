@@ -1,37 +1,73 @@
 #!/bin/bash
+set -e
 
-# Default values
-ROOT_DIR="$(pwd)"
-SOURCE_DIR="master/src"
-MAIN_FILE="main.tex"
-DEFAULT_OUTPUT_NAME="sumit_kumar.pdf"
-DEFAULT_OUTPUT_DIR="$(pwd)/$SOURCE_DIR" # Absolute path to source directory
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
-# Help function
+COMPANY=""
+TEMPLATE="all"
+CUSTOM_OUTPUT_DIR=""
+OUTPUT_NAME="sumit_kumar.pdf"
+
 print_usage() {
     echo "Usage: $0 [options]"
     echo "Options:"
-    echo "  -o, --output-dir <dir>    Specify output directory (default: same as source files)"
-    echo "  -n, --name <filename>     Specify output filename (default: sumit_kumar.pdf)"
-    echo "  -h, --help                Show this help message"
+    echo "  -c, --company <name>       Company folder under companies/ (default: master)"
+    echo "  -t, --template <name|all>  Template: charter_classic | iit_single_page | all (default: all)"
+    echo "  -o, --output-dir <dir>     Override output directory (single-template builds only)"
+    echo "  -n, --name <filename>      Output filename (default: sumit_kumar.pdf)"
+    echo "  -l, --list                 List templates, companies, and last master build"
+    echo "  -h, --help                 Show this help message"
 }
 
-# Parse arguments
-OUTPUT_DIR="$DEFAULT_OUTPUT_DIR"
-OUTPUT_NAME="$DEFAULT_OUTPUT_NAME"
+list_status() {
+    echo "Templates:"
+    for d in templates/*/; do [ -d "$d" ] && echo "  - $(basename "$d")"; done
+    echo "Master sources:"
+    for d in master/src/*/; do [ -d "$d" ] && echo "  - $(basename "$d")"; done
+    echo "Companies:"
+    if [ -d companies ]; then
+        for d in companies/*/; do [ -d "$d" ] && echo "  - $(basename "$d")"; done
+    fi
+    if [ -f master/GENERATION_LOG.md ]; then
+        echo "Last master build:"
+        grep '`master`' master/GENERATION_LOG.md | tail -n 2 || true
+    fi
+}
+
+require_arg() {
+    if [ -z "$2" ] || [[ "$2" == -* ]]; then
+        echo "Error: $1 requires a value"
+        print_usage
+        exit 1
+    fi
+}
 
 while [[ $# -gt 0 ]]; do
-    key="$1"
-    case $key in
+    case "$1" in
+        -c|--company)
+            require_arg "$1" "$2"
+            COMPANY="$2"
+            shift 2
+            ;;
+        -t|--template)
+            require_arg "$1" "$2"
+            TEMPLATE="$2"
+            shift 2
+            ;;
         -o|--output-dir)
-            OUTPUT_DIR="$(realpath -m "$2")" # Get absolute path, even if it doesn't exist yet
-            shift
-            shift
+            require_arg "$1" "$2"
+            CUSTOM_OUTPUT_DIR="$(realpath -m "$2")"
+            shift 2
             ;;
         -n|--name)
+            require_arg "$1" "$2"
             OUTPUT_NAME="$2"
-            shift
-            shift
+            shift 2
+            ;;
+        -l|--list)
+            list_status
+            exit 0
             ;;
         -h|--help)
             print_usage
@@ -45,61 +81,79 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Ensure .pdf extension
 if [[ "$OUTPUT_NAME" != *.pdf ]]; then
     OUTPUT_NAME="${OUTPUT_NAME}.pdf"
 fi
 
-# Check for pdflatex
 if ! command -v pdflatex &> /dev/null; then
     echo "Error: pdflatex is not installed."
-    echo "Run: sudo apt-get install -y texlive-latex-base texlive-fonts-recommended texlive-latex-extra"
     exit 1
 fi
 
-# Create output directory if it doesn't exist
-if [ ! -d "$OUTPUT_DIR" ]; then
-    echo "Creating output directory: $OUTPUT_DIR"
-    mkdir -p "$OUTPUT_DIR"
+BASE_DIR="master"
+if [ -n "$COMPANY" ]; then
+    BASE_DIR="companies/$COMPANY"
 fi
 
-echo "Building resume..."
-echo "Output Directory: $OUTPUT_DIR"
-echo "Output Filename:  $OUTPUT_NAME"
-
-# Go to source directory
-cd "$SOURCE_DIR" || exit 1
-
-# Run pdflatex
-# We use -output-directory to direct the build artifacts
-# We run twice for cross-references
-pdflatex -interaction=nonstopmode -output-directory="$OUTPUT_DIR" -jobname="${OUTPUT_NAME%.pdf}" "$MAIN_FILE" > /dev/null
-pdflatex -interaction=nonstopmode -output-directory="$OUTPUT_DIR" -jobname="${OUTPUT_NAME%.pdf}" "$MAIN_FILE" | grep "Output written"
-
-EXIT_CODE=$?
-
-# Handle log files
-LOGS_DIR="$ROOT_DIR/logs"
-TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
-LOG_FILENAME="${OUTPUT_NAME%.pdf}_${TIMESTAMP}.log"
-
-# Ensure logs directory exists
-if [ ! -d "$LOGS_DIR" ]; then
-    mkdir -p "$LOGS_DIR"
+if [ ! -d "$BASE_DIR/src" ]; then
+    echo "Error: Source directory not found: $BASE_DIR/src"
+    exit 1
 fi
 
-# Clean up auxiliary files (aux, out) but MOVE logs
-# Removing common LaTeX generated files for the specific jobname
-rm -f "$OUTPUT_DIR/${OUTPUT_NAME%.pdf}.aux" "$OUTPUT_DIR/${OUTPUT_NAME%.pdf}.out"
-
-if [ -f "$OUTPUT_DIR/${OUTPUT_NAME%.pdf}.log" ]; then
-    mv "$OUTPUT_DIR/${OUTPUT_NAME%.pdf}.log" "$LOGS_DIR/$LOG_FILENAME"
-fi
-
-if [ $EXIT_CODE -eq 0 ]; then
-    echo "✅ Success! PDF saved to: $OUTPUT_DIR/$OUTPUT_NAME"
-    echo "📝 Log saved to: logs/$LOG_FILENAME"
+if [ "$TEMPLATE" = "all" ]; then
+    TEMPLATES=($(ls -1 "$BASE_DIR/src"))
 else
-    echo "❌ Build failed. Check output."
-    echo "📝 Check log at: logs/$LOG_FILENAME"
+    TEMPLATES=("$TEMPLATE")
 fi
+
+LOGS_DIR="$ROOT_DIR/logs"
+mkdir -p "$LOGS_DIR"
+
+for TPL in "${TEMPLATES[@]}"; do
+    SRC_DIR="$BASE_DIR/src/$TPL"
+    if [ ! -f "$SRC_DIR/main.tex" ]; then
+        echo "Error: Missing $SRC_DIR/main.tex"
+        exit 1
+    fi
+
+    if [ -n "$CUSTOM_OUTPUT_DIR" ] && [ "${#TEMPLATES[@]}" -eq 1 ]; then
+        OUT_DIR="$CUSTOM_OUTPUT_DIR"
+    else
+        OUT_DIR="$ROOT_DIR/$BASE_DIR/resume/$TPL"
+    fi
+    mkdir -p "$OUT_DIR"
+
+    echo "Building $BASE_DIR [$TPL] -> $OUT_DIR/$OUTPUT_NAME"
+    set +e
+    (
+        cd "$SRC_DIR"
+        pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" -jobname="${OUTPUT_NAME%.pdf}" main.tex > /dev/null &&
+        pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" -jobname="${OUTPUT_NAME%.pdf}" main.tex | grep "Output written"
+    )
+    EXIT_CODE=${PIPESTATUS[0]}
+    set -e
+
+    TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+    SCOPE_TAG="${COMPANY:-master}_${TPL}"
+    LOG_FILENAME="${SCOPE_TAG}_${TIMESTAMP}.log"
+
+    rm -f "$OUT_DIR/${OUTPUT_NAME%.pdf}.aux" "$OUT_DIR/${OUTPUT_NAME%.pdf}.out"
+    if [ -f "$OUT_DIR/${OUTPUT_NAME%.pdf}.log" ]; then
+        mv "$OUT_DIR/${OUTPUT_NAME%.pdf}.log" "$LOGS_DIR/$LOG_FILENAME"
+    fi
+
+    if [ "$EXIT_CODE" -ne 0 ]; then
+        echo "Build failed for $BASE_DIR [$TPL]. Last 25 log lines ($LOGS_DIR/$LOG_FILENAME):"
+        tail -n 25 "$LOGS_DIR/$LOG_FILENAME" 2>/dev/null || true
+        exit "$EXIT_CODE"
+    fi
+
+    GEN_LOG="$ROOT_DIR/master/GENERATION_LOG.md"
+    if [ ! -f "$GEN_LOG" ]; then
+        printf "# Resume Generation Log\n\nTracks every \`master\` and \`company\` resume build/scaffold with timestamps.\n\n| Timestamp | Action | Scope | Template | Output / Path |\n| :--- | :--- | :--- | :--- | :--- |\n" > "$GEN_LOG"
+    fi
+    REL_OUT="${OUT_DIR#$ROOT_DIR/}/$OUTPUT_NAME"
+    echo "| \`$(date '+%Y-%m-%d %H:%M:%S')\` | \`BUILD\` | \`$BASE_DIR\` | \`$TPL\` | \`$REL_OUT\` |" >> "$GEN_LOG"
+
+    echo "Success: $OUT_DIR/$OUTPUT_NAME (log: logs/$LOG_FILENAME)"
+done

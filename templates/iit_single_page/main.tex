@@ -1,0 +1,91 @@
+% Reusable 1-Page IITian / Top-Engineering Resume Template (Jake's Resume style)
+% Compile with: pdflatex resume_iit.tex
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.985\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.08in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape \textbf{Sumit Kumar}} \\ \vspace{2pt}
+    \small
+    \href{tel:+917549980508}{\faPhone\ +91-7549980508} \ \textbar\
+    \href{mailto:sumit749284@gmail.com}{\faEnvelope\ sumit749284@gmail.com} \ \textbar\
+    \href{https://linkedin.com/in/smaxiso}{\faLinkedin\ linkedin.com/in/smaxiso} \ \textbar\
+    \href{https://github.com/smaxiso}{\faGithub\ github.com/smaxiso}
+\end{center}
+\vspace{-12pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.08in, label={}]
+  \small{\item{
+    \textbf{Languages:} Python, SQL (Redshift, PostgreSQL), Java, Scala, TypeScript, Bash \\
+    \textbf{Data \& Cloud:} AWS (Lambda, Step Functions, Redshift, DynamoDB, S3, SQS, Glue), GCP (BigQuery, Dataproc), Kafka, Debezium CDC, Spark, PyArrow, Airflow \\
+    \textbf{AI, ML \& Statistics:} Amazon Bedrock, Vertex AI / Gemini, FastMCP (MCP), CLIP, Time-Series (Holt-Linear, ARMA, Croston, ARIMAX), Monte Carlo, LSH, K-Means, PuLP (MILP) \\
+    \textbf{Backend, Testing \& DevOps:} FastAPI, Spring Boot, React, PostgreSQL, Docker, Linux, GitHub Actions CI/CD, pytest, RBAC \& SAST
+  }}
+\end{itemize}
+\vspace{-10pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Company Name}{Start Date -- End Date}
+      {Role Title}{City, Country}
+      \resumeItemListStart
+        \resumeItem{\textbf{Action Verb} what you built using X, achieving \textbf{quantified impact}.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-8pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National Institute of Technology Patna}{2017 -- 2021}
+      {Bachelor of Technology in Computer Science \& Engineering}{CGPA: 8.0 / 10}
+  \resumeSubHeadingListEnd
+
+\end{document}

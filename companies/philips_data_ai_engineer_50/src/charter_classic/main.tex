@@ -1,0 +1,92 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage{custom-design}
+
+% RESUME START
+\begin{document}
+
+% Heading
+\documentTitle{Sumit Kumar}{Data \& AI Engineer \textbar\ NIT Patna '21}{
+    \href{tel:+917549980508}{\underline{\raisebox{-0.05\height} \faPhone\ +91-7549980508}} \hspace{10pt}
+    \href{mailto:sumit749284@gmail.com}{\underline{\raisebox{-0.15\height} \faEnvelope\ sumit749284@gmail.com}} \hspace{10pt}
+    \href{https://linkedin.com/in/smaxiso}{\underline{\raisebox{-0.15\height} \faLinkedin\ linkedin.com/in/smaxiso}}
+}
+
+% Skills
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=-2pt]
+{
+    \item{\textbf{Languages:} Python, SQL (Redshift, PostgreSQL), Java, Scala, TypeScript, Bash}
+    \item{\textbf{Data \& Cloud:} AWS (Lambda, Step Functions, Redshift, DynamoDB, S3, SQS, Glue), GCP (BigQuery, Dataproc), Kafka, Debezium CDC, Spark, PyArrow, Airflow}
+    \item{\textbf{AI, ML \& Statistics:} Amazon Bedrock, Vertex AI / Gemini, FastMCP (MCP), CLIP, Time-Series (Holt-Linear, ARMA, Croston, ARIMAX), Monte Carlo, LSH, K-Means, PuLP (MILP)}
+    \item{\textbf{Backend, Testing \& DevOps:} FastAPI, Spring Boot, React, PostgreSQL, Docker, Linux, GitHub Actions CI/CD, pytest, RBAC \& SAST}
+}
+\end{itemize}
+
+\vspace{5pt}
+
+% Experience
+\section{Experience}
+
+% Company 1: Cocoblu
+\headingBf{Cocoblu}{Feb 2026 -- Present}
+\headingIt{Senior Manager – DSIT (Lead Architect; mentoring 5 junior engineers)}{Bangalore, India}
+\begin{resume_list}
+    \item[] \underline{\textbf{Data Engineering, Harmonization, Governance \& Automation}}
+    \item \textbf{Architected} config-driven AWS data harmonization pipelines (17 feeds via Lambda/Step Functions, PyArrow Parquet, atomic Redshift \texttt{DELETE/COPY}, 52.4M-row backfills), cut DRR Glue$\to$Lambda (\textbf{120s $\to$ 25s}, \textbf{\$24/mo $\to$ \$0}), and resolved \textbf{51 prod incidents} (restoring $\sim$INR 3.09M).
+    \item \textbf{Engineered} a Redshift MDM \& data governance portal (\textbf{100 JSON modules}, 10 cross-table rules, DynamoDB \texttt{distributed\_lock} staged \texttt{TEMP} uploads, $\sim$5s S3 \texttt{COPY}) and daily monitoring across \textbf{9.8M+ ASINs}.
+    \item \textbf{Co-architected} \textbf{Propel} (FastAPI/React/Redshift/16 DynamoDB tables), replacing \textbf{$\sim$10 person-days/mo} of manual planning using blended \textbf{Holt-Linear/ARMA/Croston/ARIMAX} forecasting, \textbf{$\sim$10x} faster Redshift extraction, and \texttt{PuLP/CBC} MILP grids.
+    \item \textbf{Led} a 13-instance Windows-to-Linux EC2 migration, cutting monthly EC2+EBS spend by \textbf{$\sim$50--57\%} (\$968--\$990/mo $\to$ \$420--\$488/mo).
+
+    \vspace{3pt}
+    \item[] \underline{\textbf{AI Engineering, Cybersecurity, Verification Testing \& SDLC}}
+    \item \textbf{Architected} \textbf{CocoBuddy} (LibreChat + Bedrock + \textbf{FastMCP} 10-tool gateway over \textbf{11.9M-row} SQLite stores), achieving \textbf{0 cross-brand leaks} across 373 red-team verification calls and cutting query latency \textbf{7.1s $\to$ 0.9--1.2s}.
+    \item \textbf{Designed} a self-healing PR agent (SQS, Lambda, Bedrock Claude, CodeBuild) with \textbf{5 AST/lint/test/DOM verification gates}, Linux namespace/\texttt{iptables} cybersecurity isolation, and S3 feedback memory.
+    \item \textbf{Built} a FastAPI/PostgreSQL AI video platform (Vertex AI, Bedrock, cost-guard ledger, \texttt{SECURITY DEFINER} lock) and a hybrid Bedrock/Gemini + \texttt{SigLIP} CLIP classifier ($\sim$83\% dedup, \textbf{$\sim$60--80\%} lower inference cost).
+    \item \textbf{Mentored} 5 junior engineers via code reviews and design sessions while authoring internal Python SDKs and \textbf{5 GitHub Actions DevOps workflows} (\textbf{90\%+ verification test gates}, SAST, \textbf{28 ADRs}).
+\end{resume_list}
+
+% Company 2: Gen Digital
+\headingBf{Gen Digital (formerly NortonLifeLock)}{Dec 2024 -- Jan 2026}
+\headingIt{Data Engineer}{Chennai, India}
+\begin{resume_list}
+    \item Engineered custom \textbf{Java-based Kafka Connect SMT library} for Debezium CDC processing from AWS DocumentDB, achieving \textbf{100\% data integrity} and eliminating critical DebeziumException errors across real-time document pipelines.
+    \item Implemented multi-field validation and data harmonization in \textbf{Spring Boot} transaction normalization services, \textbf{reducing invalid data processing by 40\%} and supporting Gen's Unified Data Model initiative on \textbf{AWS ECS/MSK}.
+    \item Designed and deployed \textbf{Python event-driven microservice} on ECS for member data operations, integrating Kafka for event consumption, DynamoDB for persistence, with comprehensive \textbf{GDPR cybersecurity compliance} and GUID sync strategy.
+    \item Architected \textbf{Financial Insights Provider} — a Python/FastAPI microservice with \textbf{DynamoDB caching (3x speedup)}, 6 insight generators (Fee Monitoring, Duplicate Detection), and intelligent merge-on-PATCH logic for cross-scan deduplication.
+    
+    \vspace{3pt}
+    \item[] \underline{\textbf{FINN}}
+    \item Led development of a \textbf{full-stack module} within the financial wellness platform leveraging \textbf{OpenAI GPT} for behavioral analysis, proprietary emotion scoring intelligence, and \textbf{Monte Carlo statistical simulations} for retirement planning.
+\end{resume_list}
+
+\newpage
+
+% Company 3: PayPal (via TCS)
+\headingBf{PayPal (via TCS)}{Jul 2021 -- Nov 2024}
+\headingIt{Data Engineer}{Bangalore, India}
+\begin{resume_list}
+    \vspace{3pt}
+    \item[] \underline{\textbf{Data Migration Framework}} \textit{(Mar 2023 -- Nov 2024)}
+    \item Developed scalable \textbf{ETL framework} for PayPal's data migration using Python, AWS, and BigQuery — achieved \textbf{20\% faster migration} and \textbf{30\% improved scalability}.
+    \item Built automated analytics dashboards with \textbf{Matplotlib} for stakeholder visibility and deployed orchestration using \textbf{Airflow} with auto-generated DAG scripts.
+    
+    \vspace{3pt}
+    \item[] \underline{\textbf{Lynx Entity Linkage Optimization}} \textit{(Jan 2024 -- May 2024)}
+    \item Optimized \textbf{Lynx entity linkage framework} using Scala/Spark and Google's APSS algorithm — achieved \textbf{35\% better accuracy} and \textbf{40\% faster} approximate nearest neighbor search via LSH enhancements.
+    \item Conducted verification testing with ML clustering algorithms (RPDBSCAN, K-Means) for similarity scoring validation.
+    
+    \vspace{3pt}
+    \item[] \underline{\textbf{On-Demand Merchant Reporting}} \textit{(Aug 2021 -- Jan 2023)}
+    \item Built \textbf{on-demand merchant reporting system} with Python, Oracle DB, and GCP Dataproc — achieved \textbf{15\% improved accuracy} and \textbf{25\% faster} report generation.
+    \item Created end-to-end pipeline integrating report requests, authentication, and automated orchestration via internal Airflow (DALM).
+\end{resume_list}
+
+\vspace{8pt}
+
+% Education
+\section{Education}
+\headingBf{National Institute of Technology Patna}{2017 -- 2021}
+\headingIt{Bachelor of Technology in \textbf{Computer Science \& Engineering}}{CGPA: 8.0/10}
+
+% RESUME END
+\end{document}

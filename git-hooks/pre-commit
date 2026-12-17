@@ -1,35 +1,30 @@
 #!/bin/bash
+set -e
 
-# pre-commit hook to automatically build, backup, and update changelog
+STAGED=$(git diff --cached --name-only)
 
-# Check if any file in master/src is staged for commit
-if git diff --cached --name-only | grep -q "^master/src/"; then
-  echo "📝 Changes in master/src detected. Running automatic build and backup..."
+# 1. Rebuild all master templates if master/src/ changed
+if echo "$STAGED" | grep -q "^master/src/"; then
+  echo "Changes in master/src detected. Building all master templates..."
+  ./scripts/build_resume.sh --template all
 
-  # Build the resume
-  echo "🔨 Building resume..."
-  ./scripts/build_resume.sh
-  if [ $? -ne 0 ]; then
-    echo "❌ Build failed. Aborting commit."
-    exit 1
+  CHANGE_DESC=""
+  if [ -t 0 ] && [ -e /dev/tty ]; then
+    echo "Enter a brief description of what changed in this version for the CHANGELOG:"
+    read -r CHANGE_DESC < /dev/tty || true
   fi
+  CHANGE_DESC="${CHANGE_DESC:-Updated master resume}"
 
-  # Ask for changelog description
-  echo "Enter a brief description of what changed in this version for the CHANGELOG:"
-  read -r CHANGE_DESC < /dev/tty
-  if [ -z "$CHANGE_DESC" ]; then
-    CHANGE_DESC="Updated master resume"
-  fi
-
-  # Run backup which also updates changelog
   ./scripts/backup_master.sh "$CHANGE_DESC"
-
-  # Stage the generated files
-  git add master/src/sumit_kumar.pdf
-  git add backups/
-  git add CHANGELOG.md
-
-  echo "✅ Automatically added build, backup, and changelog to this commit."
+  git add master/resume/ master/GENERATION_LOG.md backups/ CHANGELOG.md
 fi
+
+# 2. Rebuild modified company resumes if companies/<name>/src/ changed
+CHANGED_COMPANIES=$(echo "$STAGED" | sed -n 's|^companies/\([^/]*\)/src/.*|\1|p' | sort -u)
+for COMP in $CHANGED_COMPANIES; do
+  echo "Changes in companies/$COMP/src detected. Building..."
+  ./scripts/build_resume.sh --company "$COMP" --template all
+  git add "companies/$COMP/resume/" master/GENERATION_LOG.md
+done
 
 exit 0
