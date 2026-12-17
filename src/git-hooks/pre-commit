@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+
+STAGED=$(git diff --cached --name-only)
+
+# 1. Rebuild all master templates if src/master/ changed
+if echo "$STAGED" | grep -q "^src/master/"; then
+  echo "Changes in src/master/ detected. Building all master templates..."
+
+  CHANGE_DESC=""
+  if [ -t 0 ] && [ -e /dev/tty ]; then
+    echo "Enter a brief description of what changed in this version for GENERATION_LOG.md:"
+    read -r CHANGE_DESC < /dev/tty || true
+  fi
+  CHANGE_DESC="${CHANGE_DESC:-Updated master resume}"
+
+  ./src/scripts/build_resume.sh --template all --notes "$CHANGE_DESC"
+  ./src/scripts/backup_master.sh "$CHANGE_DESC"
+
+  git add resume/master/ resume/backups/ GENERATION_LOG.md
+fi
+
+# 2. Rebuild modified company resumes if src/companies/<name>/ changed
+CHANGED_COMPANIES=$(echo "$STAGED" | sed -n 's|^src/companies/\([^/]*\)/.*|\1|p' | sort -u)
+for COMP in $CHANGED_COMPANIES; do
+  echo "Changes in src/companies/$COMP/ detected. Building..."
+  ./src/scripts/build_resume.sh --company "$COMP" --template all
+  git add "resume/companies/$COMP/" GENERATION_LOG.md
+done
+
+exit 0
