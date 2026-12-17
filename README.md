@@ -52,3 +52,7 @@ Or run the scripts directly from anywhere:
 1. Edit sources under `src/master/<template>/` or `src/companies/<company>/<template>/`.
 2. `git add . && git commit`
 3. The hook automatically builds modified resumes into `resume/.../sumit_kumar.pdf`, snapshots `src/master` + `resume/master` into `resume/backups/<timestamp>/` on master edits, appends to `GENERATION_LOG.md`, and stages everything into the commit.
+
+## Source of Truth (Verified Experience)
+
+All verified project metrics, impact reports, and interview/career evidence live in **[smaxiso/dotfiles](https://github.com/smaxiso/dotfiles)** under `career/` (`career/cocoblu/` and `career/fullstack_ai_interview_prep_context.md`). Clone `dotfiles` alongside `resume_manager` on a new machine so future resume updates stay grounded in verified evidence.
